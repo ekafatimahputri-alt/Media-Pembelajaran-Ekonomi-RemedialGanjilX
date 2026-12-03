@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remedial Ekonomi X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ramah, jelas, seperti buku kerja siswa yang rapi
+   IDEA: kios pasar dan perdagangan: tenda bergaris, koin, peti barang ekspor
+   PICTURE: ilustrasi kios pasar di halaman awal; diagram circular flow sebagai gambar utama materi
+   COLOUR and TYPE: biru navy dominan, kuning sebagai aksen dan sorotan; Plus Jakarta Sans
+   LAYOUT: satu kolom tenang maksimal 820px, dashboard guru melebar sampai 1100px */
+:root{color-scheme:light dark;
+--navy:#12234f;--navy2:light-dark(#0b1838,#2c4590);--stall:light-dark(#12234f,#2c4590);--yellow:#f6c21c;
+--bg:light-dark(#f4f6fb,#0a1330);--card:light-dark(#ffffff,#13214a);--ink:light-dark(#12234f,#eef1fa);
+--muted:light-dark(#4f5b7a,#aab3cf);--line:light-dark(#d9dfec,#283a6e);
+--blue:light-dark(#12234f,#f6c21c);--blue-ink:light-dark(#ffffff,#12234f);--sky:light-dark(#e8edf8,#1b2d60);
+--coral:#f6c21c;--soft:light-dark(#fff5d1,#2a2c3a);--ok:light-dark(#137a4b,#5fd39a);--okbg:light-dark(#e3f6ec,#123326);
+--bad:light-dark(#b4232c,#ff7f86);--badbg:light-dark(#fde8e9,#3a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--navy);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top b{font-weight:800;font-size:17px}.top small{display:block;opacity:.85;font-size:13px}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(34px,5vw,52px) max(4vw,16px) 64px}
+.wide{max-width:1100px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:0 0 8px;font-weight:800}
+h3{font-size:18px;margin:22px 0 6px;font-weight:700}
+p{margin:0 0 12px}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=password],select{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,.opt:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.kelas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kelas input{position:absolute;opacity:0;pointer-events:none}
+.kelas label{display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer;background:var(--bg)}
+.kelas input:checked+span{color:var(--blue-ink)}
+.kelas label:has(input:checked){background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.kelas label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+button,.btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:10px 20px;border-radius:12px;border:0;background:var(--blue);color:var(--blue-ink);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.top .ghost{color:var(--yellow);border-color:var(--yellow);min-height:40px;padding:6px 14px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.err{color:var(--bad);font-weight:600;min-height:1.6em;margin-top:8px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pick{text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;min-height:200px;transition:transform .15s,border-color .15s}
+.pick:hover{border-color:var(--blue);transform:translateY(-2px)}
+.pick .tag{align-self:flex-start;background:var(--yellow);color:var(--navy);font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.pick strong{font-size:22px;font-weight:800}
+.pick ol{margin:4px 0 0;padding-left:20px;font-weight:500;color:var(--muted)}
+.steps{display:flex;gap:8px;margin-bottom:16px}
+.steps span{flex:1;height:8px;border-radius:9px;background:var(--line)}.steps span.on{background:var(--blue)}
+.materi ul{padding-left:20px;margin:6px 0 12px}.materi li{margin-bottom:6px}
+.box{background:var(--soft);border-left:5px solid var(--yellow);border-radius:14px;padding:14px 16px;margin:12px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700}
+.fig{margin:10px 0 4px}.fig svg{width:100%;height:auto;display:block}
+.soal{border-top:2px dashed var(--line);margin-top:22px;padding-top:6px}
+.q{margin:18px 0 6px}.q .no{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;border-radius:8px;padding:0 9px;margin-right:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;background:var(--bg)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.opt b{flex:none}
+.jodoh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px 14px;align-items:center;margin-top:10px}
+.jodoh div{font-weight:600}
+.rumus{font-family:"Cambria Math","Times New Roman",serif;font-size:17px;white-space:nowrap}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.big{font-size:clamp(56px,12vw,84px);font-weight:800;line-height:1;color:var(--blue)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.mid{background:var(--sky);color:var(--blue)}
+.kunci{border-left:4px solid var(--line);padding:4px 0 4px 14px;margin:16px 0}
+.kunci.ok{border-color:var(--ok)}.kunci.bad{border-color:var(--bad)}.kunci.mid{border-color:var(--coral)}
+.note{font-size:14px;padding:10px 14px;border-radius:12px;background:var(--sky)}
+.note.bad{background:var(--badbg);color:var(--bad)}.note.ok{background:var(--okbg);color:var(--ok)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:6px 14px;font-size:14px;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:28px;font-weight:800;line-height:1.1}.stat span{font-size:13px;color:var(--muted)}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 70px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar i{display:block;height:12px;border-radius:9px;background:var(--line)}.bar i em{display:block;height:100%;border-radius:9px;background:var(--coral)}
+.bar span:last-child{text-align:right;white-space:nowrap}
+.num{white-space:nowrap}
+.awning{height:22px;background:repeating-linear-gradient(90deg,var(--yellow) 0 36px,var(--navy2) 36px 72px);position:relative}
+.awning::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:11px;background:radial-gradient(circle at 18px 0,var(--yellow) 0 17px,transparent 18px) 0 0/72px 11px repeat-x,radial-gradient(circle at 54px 0,var(--navy2) 0 17px,transparent 18px) 0 0/72px 11px repeat-x}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:22px}
+.hero svg{width:100%;height:auto;display:block}
+.top b::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:1px}
+.pick{border-top:6px solid var(--yellow)!important}
+.stat{border-top:4px solid var(--yellow)}
+h1 mark{background:linear-gradient(transparent 60%,var(--yellow) 60%);color:inherit;padding:0 2px}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:8px}.hero svg{max-width:420px;margin:0 auto}}
+.hide{display:none!important}
+textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+@media(max-width:640px){.menu,.score{grid-template-columns:1fr}.kelas{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.jodoh{grid-template-columns:1fr}.jodoh div{margin-top:8px}.bar{grid-template-columns:1fr 60px}.bar i{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.pick{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div><b>Remedial Ekonomi Kelas X</b><small>SMA Alfa Centauri · Semester Ganjil</small></div>
+  <button class="ghost" id="btnGuru" type="button">Dashboard Guru</button>
+</header>
+<div class="awning" aria-hidden="true"></div>
+
+<!-- 1. IDENTITAS -->
+<main class="wrap" id="v-id">
+  <div class="hero">
+   <div>
+    <h1>Assalamu'alaikum! Ayo buka lagi <mark>lapak ilmumu</mark>.</h1>
+    <p class="muted">Isi nama lengkap dan pilih kelasmu dulu. Setelah itu pilih remedial yang harus kamu kerjakan.</p>
+   </div>
+   <svg viewBox="0 0 360 250" role="img" aria-label="Ilustrasi kios pasar dengan tenda bergaris, tumpukan koin, dan peti barang ekspor">
+    <path d="M30 60 Q180 8 330 60" fill="none" stroke="var(--yellow)" stroke-width="3" stroke-dasharray="7 7"/>
+    <path d="M322 50l10 10-14 4z" fill="var(--yellow)"/><path d="M38 70l-10-10 14-4z" fill="var(--yellow)"/>
+    <ellipse cx="180" cy="232" rx="170" ry="10" fill="var(--line)"/>
+    <rect x="40" y="96" width="8" height="132" fill="var(--stall)"/><rect x="202" y="96" width="8" height="132" fill="var(--stall)"/>
+    <g>
+     <rect x="28" y="78" width="194" height="26" fill="var(--stall)"/>
+     <path d="M28 78h28v26H28zM84 78h28v26H84zM140 78h28v26h-28zM196 78h26v26h-26z" fill="#f6c21c"/>
+     <path d="M28 104a14 12 0 0 0 28 0zM84 104a14 12 0 0 0 28 0zM140 104a14 12 0 0 0 28 0zM196 104a13 12 0 0 0 26 0z" fill="#f6c21c"/>
+     <path d="M56 104a14 12 0 0 0 28 0zM112 104a14 12 0 0 0 28 0zM168 104a14 12 0 0 0 28 0z" fill="var(--stall)"/>
+     <path d="M24 78 L125 52 L226 78z" fill="var(--stall)"/>
+    </g>
+    <rect x="34" y="168" width="182" height="62" rx="6" fill="var(--stall)"/>
+    <rect x="34" y="168" width="182" height="10" fill="#f6c21c"/>
+    <text x="125" y="211" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="17" fill="#f6c21c">PASAR X</text>
+    <g fill="#f6c21c" stroke="#12234f" stroke-width="2"><circle cx="70" cy="156" r="12"/><circle cx="92" cy="158" r="10"/><circle cx="80" cy="140" r="10"/></g>
+    <g fill="var(--card)" stroke="#12234f" stroke-width="2"><path d="M130 168v-26h30l6 26z"/><path d="M168 168l4-20h28l4 20z"/></g>
+    <g stroke="#12234f" stroke-width="2.5">
+     <ellipse cx="282" cy="222" rx="30" ry="8" fill="#f6c21c"/><ellipse cx="282" cy="210" rx="30" ry="8" fill="#f6c21c"/><ellipse cx="282" cy="198" rx="30" ry="8" fill="#f6c21c"/><ellipse cx="282" cy="186" rx="30" ry="8" fill="#ffd95a"/>
+    </g>
+    <text x="282" y="191" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11" fill="#12234f">Rp</text>
+    <g transform="translate(254 112)"><rect width="56" height="46" rx="4" fill="var(--stall)"/><path d="M0 14h56M0 30h56" stroke="#f6c21c" stroke-width="3"/><text x="28" y="26" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="10" fill="#fff">EKSPOR</text></g>
+   </svg>
+  </div>
+  <form class="card" id="formId" novalidate>
+    <label class="f" for="nama">Nama lengkap</label>
+    <input type="text" id="nama" maxlength="60" autocomplete="name" placeholder="Tulis nama lengkapmu">
+    <span class="f" style="display:block;font-weight:600;margin:16px 0 6px" id="kelasLbl">Kelas</span>
+    <div class="kelas" id="kelasGrid" role="radiogroup" aria-labelledby="kelasLbl"></div>
+    <div class="err" id="errId" role="alert"></div>
+    <div class="row" style="margin-top:6px"><button type="submit">Lanjut</button></div>
+  </form>
+</main>
+
+<!-- 2. MENU -->
+<main class="wrap hide" id="v-menu">
+  <h1 id="halo">Halo!</h1>
+  <p class="muted">Pilih remedial sesuai arahan gurumu. Setiap remedial berisi 2 bagian. Di setiap bagian, baca ringkasan materinya, lalu jawab 3 soal (2 soal pemahaman dan 1 soal analisis).</p>
+  <div class="menu">
+    <button class="pick" type="button" data-jenis="asts">
+      <span class="tag">Pasca ASTS</span><strong>Remedial ASTS</strong>
+      <ol><li>Konsep dasar ekonomi</li><li>Kegiatan ekonomi: circular flow, konsumsi &amp; produksi</li></ol>
+    </button>
+    <button class="pick" type="button" data-jenis="asas">
+      <span class="tag">Pasca ASAS</span><strong>Remedial ASAS</strong>
+      <ol><li>Permintaan, penawaran, kurva &amp; elastisitas</li><li>Struktur pasar</li></ol>
+    </button>
+  </div>
+  <div class="row"><button class="ghost" type="button" id="gantiId">Ganti nama/kelas</button></div>
+</main>
+
+<!-- 3. BELAJAR -->
+<main class="wrap hide" id="v-belajar">
+  <div class="steps" id="steps"></div>
+  <p class="muted" id="posisi" style="font-weight:600"></p>
+  <article class="card materi" id="materi"></article>
+  <section class="card" id="soal"></section>
+  <div class="err" id="errSoal" role="alert"></div>
+  <div class="row"><button class="ghost" type="button" id="kembali">Kembali</button><button type="button" id="lanjut">Lanjut</button></div>
+</main>
+
+<!-- 4. HASIL -->
+<main class="wrap hide" id="v-hasil"></main>
+
+<!-- 5. LOGIN GURU -->
+<main class="wrap hide" id="v-login">
+  <h1>Dashboard Guru</h1>
+  <form class="card" id="formLogin" novalidate>
+    <label class="f" for="pw">Kata sandi</label>
+    <input type="password" id="pw" autocomplete="current-password">
+    <div class="err" id="errPw" role="alert"></div>
+    <div class="row" style="margin-top:6px"><button type="submit">Masuk</button><button class="ghost" type="button" id="batalLogin">Batal</button></div>
+  </form>
+</main>
+
+<!-- 6. DASHBOARD -->
+<main class="wrap wide hide" id="v-guru">
+  <div class="row" style="justify-content:space-between;margin-top:0">
+    <h1 style="margin:0">Hasil remedial per kelas</h1>
+    <div class="row" style="margin:0"><button class="ghost" type="button" id="muatUlang">Muat ulang</button><button class="ghost" type="button" id="keluar">Keluar</button></div>
+  </div>
+  <p class="muted" style="margin-top:8px">Nilai yang tampil adalah percobaan terakhir siswa. Siswa yang belum mengirim jawaban tidak muncul di daftar.</p>
+  <div class="chips" id="chipKelas" style="margin-top:14px"></div>
+  <div id="dashIsi"></div>
+</main>
+
+<script>
+{
+const KELAS = Array.from({length:12},(_,i)=>"X"+(i+1));
+const PASSWORD = "123456";
+const L = "ABCDE";
+
+const SARAN = {
+  prinsip:"Ingat tiga pertanyaan: Apakah ada pertimbangan untung–rugi (rasional)? Apakah pengorbanannya sekecil mungkin atau hasilnya sebesar mungkin (prinsip ekonomi)? Apa alasan orang itu bertindak (motif)?",
+  prioritas:"Urutkan kebutuhan dari yang paling penting dan mendesak, lalu cocokkan dengan uang yang tersedia. Keinginan yang bisa ditunda letakkan paling akhir.",
+  cf_pemerintah:"Pemerintah menerima pajak dari RTK dan RTP, lalu membayar gaji, subsidi, dan membeli barang/jasa. Tanyakan: siapa yang memberi, siapa yang menerima?",
+  cf_ln:"Ekspor: barang keluar dari dalam negeri, uang (devisa) masuk. Impor: barang masuk, uang keluar ke luar negeri.",
+  kurva:"Harga barang itu sendiri berubah = bergerak di sepanjang kurva. Faktor lain (pendapatan, biaya produksi, teknologi, subsidi, selera) berubah = kurva bergeser.",
+  rumus:"Hafalkan pasangannya: dua titik → fungsi; Qd = Qs → keseimbangan; ΔQ/ΔP × P₁/Q₁ → elastisitas.",
+  monopolistik:"Banyak penjual + produk berbeda merek/rasa + mudah masuk pasar = persaingan monopolistik.",
+  masalah_barang:"Tanyakan: apakah barang itu melimpah dan gratis (barang bebas) atau langka dan perlu pengorbanan (barang ekonomi)? Ingat juga beda substitusi (saling mengganti) dan komplementer (saling melengkapi).",
+  produksi:"Hitung MP = perubahan TP. Jika ada input tetap (mesin, gedung), itu jangka pendek; MP yang menurun menunjukkan hukum hasil lebih yang semakin berkurang.",
+  elastisitas:"Hitung Ed = (ΔQ/ΔP) × (P₁/Q₁), lihat nilai mutlaknya: lebih dari 1 elastis, kurang dari 1 inelastis. Kaitkan dengan ada tidaknya barang pengganti.",
+  perubahan_pasar:"Bandingkan jumlah penjual sebelum dan sesudah: satu = monopoli, sedikit dan saling memengaruhi = oligopoli. Lalu analisis dampaknya bagi konsumen.",
+  oligopoli:"Sedikit penjual besar + hambatan masuk tinggi + saling memperhatikan langkah pesaing = oligopoli."
+};
+const TOPIK = {
+  prinsip:"Prinsip, motif & tindakan ekonomi", prioritas:"Skala prioritas",
+  cf_pemerintah:"Circular flow: peran pemerintah", cf_ln:"Circular flow: ekspor–impor",
+  kurva:"Faktor permintaan/penawaran & perubahan kurva", rumus:"Rumus fungsi, keseimbangan & elastisitas",
+  monopolistik:"Struktur pasar: persaingan monopolistik", oligopoli:"Struktur pasar: oligopoli",
+  masalah_barang:"Analisis: masalah ekonomi & jenis barang", produksi:"Analisis: teori produksi jangka pendek",
+  elastisitas:"Analisis: elastisitas permintaan", perubahan_pasar:"Analisis: perubahan struktur pasar"
+};
+
+const DIAGRAM = `<div class="fig"><svg viewBox="0 0 600 440" role="img" aria-label="Diagram circular flow 4 sektor: rumah tangga konsumsi, rumah tangga produksi, pemerintah, dan masyarakat luar negeri">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--blue)" stroke="currentColor" stroke-width="2" fill="none">
+<line x1="160" y1="186" x2="438" y2="186" marker-end="url(#ah)"/>
+<line x1="438" y1="210" x2="162" y2="210" marker-end="url(#ah)"/>
+<line x1="438" y1="236" x2="162" y2="236" marker-end="url(#ah)"/>
+<line x1="160" y1="260" x2="438" y2="260" marker-end="url(#ah)"/>
+<line x1="222" y1="40" x2="92" y2="160" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="378" y1="40" x2="508" y2="160" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="222" y1="400" x2="92" y2="272" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="378" y1="400" x2="508" y2="272" marker-start="url(#ah)" marker-end="url(#ah)"/>
+</g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="16" text-anchor="middle" fill="var(--blue-ink)">
+<rect x="220" y="10" width="160" height="54" rx="12" fill="var(--blue)"/><text x="300" y="43">Pemerintah</text>
+<rect x="10" y="164" width="150" height="104" rx="12" fill="var(--blue)"/><text x="85" y="210">RTK</text><text x="85" y="232" font-size="12" font-weight="600">(rumah tangga</text><text x="85" y="248" font-size="12" font-weight="600">konsumsi)</text>
+<rect x="440" y="164" width="150" height="104" rx="12" fill="var(--blue)"/><text x="515" y="210">RTP</text><text x="515" y="232" font-size="12" font-weight="600">(rumah tangga</text><text x="515" y="248" font-size="12" font-weight="600">produksi)</text>
+<rect x="220" y="376" width="160" height="54" rx="12" fill="#f6c21c" stroke="#12234f" stroke-width="2"/><text x="300" y="402" font-size="15" fill="#12234f">Masyarakat</text><text x="300" y="420" font-size="15" fill="#12234f">luar negeri</text>
+</g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">
+<text x="300" y="180">Faktor produksi →</text>
+<text x="300" y="204">← Balas jasa (upah, sewa, bunga, laba)</text>
+<text x="300" y="230">← Barang &amp; jasa</text>
+<text x="300" y="254">Pembayaran (konsumsi) →</text>
+<text x="140" y="92" text-anchor="end">Pajak</text><text x="140" y="108" text-anchor="end">Gaji, subsidi</text>
+<text x="460" y="92" text-anchor="start">Pajak</text><text x="460" y="108" text-anchor="start">Pembelian, subsidi</text>
+<text x="140" y="338" text-anchor="end">Impor &amp;</text><text x="140" y="354" text-anchor="end">pembayarannya</text>
+<text x="460" y="338" text-anchor="start">Ekspor &amp;</text><text x="460" y="354" text-anchor="start">devisa masuk</text>
+</g></svg></div>`;
+
+const PAKET = {
+asts:{judul:"Remedial Pasca ASTS", bagian:[
+{judul:"Konsep Dasar Ekonomi", materi:`
+<h2>Bagian 1 · Konsep Dasar Ekonomi</h2>
+<p>Ilmu ekonomi mempelajari cara manusia memenuhi kebutuhannya yang tidak terbatas dengan alat pemuas yang terbatas.</p>
+<h3>1. Pembagian ilmu ekonomi</h3>
+<ul><li><b>Ekonomi deskriptif</b>: menggambarkan fakta ekonomi apa adanya, tanpa analisis. Contoh: laporan data jumlah pengangguran di Jawa Barat.</li>
+<li><b>Ekonomi teori</b>: menjelaskan hubungan sebab–akibat antarperistiwa ekonomi, lalu menyusunnya menjadi teori atau hukum. Contoh: hukum permintaan. Ekonomi teori dibagi lagi menjadi:
+<ul><li><b>Mikro</b>: membahas unit kecil, yaitu perilaku konsumen, produsen, dan harga satu barang.</li><li><b>Makro</b>: membahas perekonomian secara keseluruhan, seperti inflasi, pengangguran, dan pendapatan nasional.</li></ul></li>
+<li><b>Ekonomi terapan</b>: memakai teori ekonomi untuk menyelesaikan masalah nyata dan menyusun kebijakan. Contoh: ekonomi pembangunan, ekonomi moneter, dan ekonomi syariah.</li></ul>
+<h3>2. Masalah ekonomi</h3>
+<p><b>Masalah ekonomi klasik</b> (sudut pandang individu):</p>
+<ul><li><b>Kebutuhan</b>: kebutuhan manusia tidak terbatas dan terus bertambah.</li><li><b>Kelangkaan</b>: alat pemuas kebutuhan terbatas dibanding kebutuhan.</li><li><b>Pilihan</b>: karena langka, manusia harus memilih. Pilihan terbaik kedua yang dikorbankan disebut <b>biaya peluang</b> (<i>opportunity cost</i>).</li></ul>
+<p><b>Masalah pokok ekonomi modern</b> (sudut pandang masyarakat atau negara):</p>
+<ul><li><b>What</b>: barang/jasa apa yang diproduksi, dan berapa banyak?</li><li><b>How</b>: bagaimana cara memproduksinya (teknologi apa, padat karya atau padat modal)?</li><li><b>For whom</b>: untuk siapa barang/jasa itu diproduksi, dan bagaimana hasilnya dibagikan?</li></ul>
+<h3>3. Jenis barang</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Berdasarkan</th><th>Jenis</th><th>Contoh</th></tr></thead><tbody>
+<tr><td>Kelangkaan/cara memperoleh</td><td><b>Barang bebas</b>: jumlahnya melimpah, diperoleh tanpa pengorbanan.<br><b>Barang ekonomi</b>: jumlahnya terbatas, perlu pengorbanan (membayar) untuk memperolehnya.<br><b>Barang illith</b>: berbahaya jika jumlahnya berlebihan.</td><td>Udara, sinar matahari<br>Beras, buku, air galon<br>Air banjir, asap kebakaran</td></tr>
+<tr><td>Proses produksi</td><td><b>Barang mentah</b> → <b>barang setengah jadi</b> → <b>barang jadi</b></td><td>Kapas → benang → kain/baju</td></tr>
+<tr><td>Hubungan dengan barang lain</td><td><b>Substitusi</b>: saling menggantikan.<br><b>Komplementer</b>: saling melengkapi, dipakai bersama.</td><td>Teh dan kopi<br>Motor dan bensin</td></tr>
+</tbody></table></div>
+<h3>4. Prinsip ekonomi</h3>
+<p>Pedoman bertindak: <b>dengan pengorbanan tertentu memperoleh hasil maksimal</b>, atau <b>dengan pengorbanan sekecil-kecilnya memperoleh hasil tertentu</b>.</p>
+<div class="box">Contoh: sebelum membeli buku, Aisyah membandingkan harga di tiga toko dan membeli yang termurah dengan kualitas sama.</div>
+<h3>5. Motif ekonomi</h3>
+<p>Alasan atau dorongan seseorang melakukan kegiatan ekonomi:</p>
+<ul><li><b>Memenuhi kebutuhan</b>: bekerja agar bisa makan dan sekolah.</li><li><b>Memperoleh keuntungan</b>: pedagang menjual barang di atas harga beli.</li><li><b>Memperoleh penghargaan/kekuasaan</b>: pengusaha memperluas usaha agar dikenal dan berpengaruh.</li><li><b>Sosial</b>: menyumbang atau membantu sesama.</li></ul>
+<h3>6. Tindakan ekonomi</h3>
+<ul><li><b>Rasional</b>: dilakukan dengan pertimbangan untung–rugi dan sesuai prinsip ekonomi.</li><li><b>Irasional</b>: dilakukan tanpa pertimbangan, misalnya membeli barang hanya karena ikut tren atau tergiur diskon padahal tidak butuh.</li></ul>
+<h3>7. Skala prioritas</h3>
+<p>Daftar kebutuhan yang <b>disusun mulai dari yang paling penting dan mendesak</b>. Dasarnya: tingkat kepentingan, tingkat kemendesakan, dan dana yang tersedia. Kebutuhan yang bisa ditunda diletakkan di urutan akhir.</p>`,
+soal:[
+{id:"a1",tipe:"pg",topik:"prinsip",tanya:"Bu Sari mengelola warung makan. Sebelum belanja, ia membandingkan harga beras di tiga toko, lalu membeli di toko yang paling murah dengan kualitas yang sama agar keuntungan warungnya lebih besar. Pernyataan yang paling tepat tentang tindakan Bu Sari adalah …",
+opsi:["Tindakan irasional, karena Bu Sari hanya memikirkan harga murah","Menerapkan skala prioritas, karena beras adalah kebutuhan primer","Tindakan rasional yang menerapkan prinsip ekonomi dengan motif memperoleh keuntungan","Tindakan rasional dengan motif sosial, karena ia membantu toko termurah","Bukan tindakan ekonomi, karena Bu Sari tidak menghasilkan barang"],kunci:2,
+bahas:"Bu Sari membandingkan harga lebih dulu, artinya ada pertimbangan untung–rugi (<b>rasional</b>). Ia mengeluarkan uang sekecil mungkin untuk beras yang kualitasnya sama (<b>prinsip ekonomi</b>). Tujuannya agar keuntungan warung lebih besar (<b>motif keuntungan</b>). Pilihan B kurang tepat karena Bu Sari tidak sedang memilih di antara beberapa kebutuhan."},
+{id:"a2",tipe:"pg",topik:"prioritas",tanya:"Dimas punya uang Rp150.000 untuk minggu ini. Kebutuhannya: (1) ongkos angkot ke sekolah Rp60.000, (2) tiket konser Rp150.000, (3) buku latihan untuk ujian minggu ini Rp70.000, (4) kaus baru Rp90.000, padahal kausnya yang lama masih layak. Skala prioritas yang paling tepat adalah …",
+opsi:["(1) lalu (3), sisa uangnya ditabung","(2) saja, karena konser jarang ada","(3) lalu (4)","(1) lalu (4)","(4) lalu (1)"],kunci:0,
+bahas:"Ongkos ke sekolah dan buku ujian adalah kebutuhan yang <b>paling penting dan mendesak</b> minggu ini. Totalnya Rp130.000, masih cukup, sisanya Rp20.000 bisa ditabung. Kaus baru bisa ditunda karena kaus lama masih layak, dan tiket konser adalah keinginan. Pilihan C bahkan melebihi uang Dimas (Rp160.000)."},
+{id:"a5",tipe:"pg",analisis:true,topik:"masalah_barang",tanya:"Dulu warga Desa Sukaraja (desa fiktif) mengambil air sungai yang jernih untuk minum dan memasak tanpa membayar. Sejak ada pabrik di hulu, air sungai tercemar limbah. Kini warga harus membeli air galon seharga Rp20.000 per galon. Analisis yang paling tepat tentang peristiwa tersebut adalah …",
+opsi:["Air tetap barang bebas karena air tersedia di alam","Air berubah dari barang ekonomi menjadi barang bebas karena warga kini bisa membelinya","Air sungai dan air galon adalah barang komplementer karena dipakai bersama","Air bersih berubah dari barang bebas menjadi barang ekonomi karena menjadi langka, sehingga warga harus berkorban (membayar) untuk memperolehnya","Masalah yang dihadapi warga adalah masalah pokok modern <i>for whom</i>, karena air dibagikan untuk siapa saja"],kunci:3,
+bahas:"Sebelumnya air bersih <b>melimpah dan gratis</b> (barang bebas). Setelah tercemar, air bersih menjadi <b>langka</b> dan perlu <b>pengorbanan</b> berupa uang, sehingga menjadi <b>barang ekonomi</b>. Ini contoh nyata masalah <b>kelangkaan</b>. Air sungai dan air galon bukan barang komplementer, melainkan <b>substitusi</b> (saling menggantikan). Pilihan B membalik arah perubahannya."}
+]},
+{judul:"Kegiatan Ekonomi", materi:`
+<h2>Bagian 2 · Kegiatan Ekonomi</h2>
+<h3>A. Circular flow 4 sektor</h3>
+<p><b>Circular flow</b> (diagram interaksi/arus melingkar) menggambarkan hubungan antarpelaku ekonomi. Ada arus <b>barang/jasa/faktor produksi</b> dan arus <b>uang</b> yang selalu berlawanan arah. Pada perekonomian terbuka ada 4 sektor:</p>
+${DIAGRAM}
+<p class="muted" style="font-size:14px">RTK = rumah tangga konsumsi (keluarga/masyarakat). RTP = rumah tangga produksi (perusahaan).</p>
+<h3>Arus utama</h3>
+<ul>
+<li><b>RTK ↔ RTP</b>: RTK menyediakan faktor produksi (tenaga kerja, tanah, modal, kewirausahaan) dan menerima balas jasa (upah, sewa, bunga, laba). RTP menjual barang/jasa, RTK membayarnya.</li>
+<li><b>Pemerintah ↔ RTK</b>: RTK membayar pajak; pemerintah membayar gaji pegawai (misalnya PNS), memberi subsidi dan bantuan sosial.</li>
+<li><b>Pemerintah ↔ RTP</b>: RTP membayar pajak; pemerintah membeli barang/jasa dari perusahaan dan memberi subsidi.</li>
+<li><b>Masyarakat luar negeri</b>: <b>ekspor</b> = barang dari dalam negeri dijual ke luar negeri, devisa masuk. <b>Impor</b> = barang dari luar negeri masuk, uang dibayarkan ke luar negeri. Pemerintah juga bisa menerima pinjaman atau hibah dari luar negeri.</li>
+</ul>
+<div class="box">Kunci membaca diagram: tanyakan <b>siapa yang memberi</b> dan <b>siapa yang menerima</b>, lalu tentukan apakah yang mengalir itu barang/jasa atau uang.</div>
+<h3>B. Teori konsumsi: kardinal dan ordinal</h3>
+<p>Teori konsumsi menjelaskan bagaimana konsumen memilih barang agar kepuasannya (<b>utilitas</b>) maksimal dengan pendapatan yang terbatas.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Aspek</th><th>Pendekatan kardinal</th><th>Pendekatan ordinal</th></tr></thead><tbody>
+<tr><td>Anggapan tentang kepuasan</td><td>Kepuasan <b>bisa diukur dengan angka</b> (satuan util)</td><td>Kepuasan <b>tidak bisa diukur dengan angka</b>, hanya bisa <b>diurutkan</b> (lebih suka, sama suka, kurang suka)</td></tr>
+<tr><td>Alat analisis</td><td>Utilitas total (TU) dan utilitas marginal (MU), Hukum Gossen</td><td>Kurva indiferen dan garis anggaran</td></tr>
+<tr><td>Isi pokok</td><td><b>Gossen I</b>: makin banyak barang yang sama dikonsumsi, tambahan kepuasannya (MU) makin menurun.<br><b>Gossen II</b>: konsumen membagi uangnya sehingga MU per rupiah setiap barang sama: MUx/Px = MUy/Py.</td><td><b>Kurva indiferen</b>: kombinasi dua barang yang memberi kepuasan sama.<br><b>Garis anggaran</b>: kombinasi barang yang bisa dibeli dengan pendapatan tertentu.<br>Kepuasan maksimal saat kurva indiferen <b>bersinggungan</b> dengan garis anggaran.</td></tr>
+<tr><td>Contoh</td><td>Gelas es teh pertama memberi 10 util, gelas kedua 6 util, gelas ketiga 2 util.</td><td>Kamu merasa sama puasnya dengan "2 roti + 3 susu" atau "4 roti + 1 susu".</td></tr>
+</tbody></table></div>
+<h3>C. Teori produksi: jangka pendek dan jangka panjang</h3>
+<p>Teori produksi menjelaskan hubungan antara faktor produksi (<b>input</b>) dan hasil produksi (<b>output</b>).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Aspek</th><th>Jangka pendek</th><th>Jangka panjang</th></tr></thead><tbody>
+<tr><td>Faktor produksi</td><td>Ada faktor produksi <b>tetap</b> (gedung, mesin) dan <b>variabel</b> (tenaga kerja, bahan baku)</td><td><b>Semua</b> faktor produksi bisa diubah (variabel), termasuk menambah mesin dan membangun pabrik baru</td></tr>
+<tr><td>Hukum/konsep</td><td><b>Hukum hasil lebih yang semakin berkurang</b> (<i>law of diminishing returns</i>): jika satu input terus ditambah pada input tetap, tambahan hasilnya (produk marginal/MP) suatu saat akan menurun</td><td><b>Skala hasil</b> (<i>returns to scale</i>): jika semua input dinaikkan bersama, hasilnya bisa naik lebih besar, sama, atau lebih kecil dari kenaikan input</td></tr>
+<tr><td>Contoh</td><td>Konveksi dengan 5 mesin jahit terus menambah penjahit</td><td>Konveksi membeli mesin baru dan menyewa gedung tambahan</td></tr>
+</tbody></table></div>
+<div class="box">Istilah penting: <b>TP</b> (produk total) = seluruh hasil produksi; <b>AP</b> (produk rata-rata) = TP ÷ jumlah tenaga kerja; <b>MP</b> (produk marginal) = tambahan TP karena tambahan 1 tenaga kerja.</div>`,
+soal:[
+{id:"a3",tipe:"pg",topik:"cf_pemerintah",tanya:"Pak Hadi adalah guru berstatus PNS. Setiap bulan ia menerima gaji dan membayar pajak penghasilan. Dalam circular flow 4 sektor, kedua arus tersebut menggambarkan hubungan antara …",
+opsi:["RTK dan RTP","RTP dan pemerintah","Pemerintah dan masyarakat luar negeri","RTK dan pemerintah","RTK dan masyarakat luar negeri"],kunci:3,
+bahas:"Pak Hadi sebagai individu termasuk <b>RTK</b> yang menyediakan tenaga kerja untuk <b>pemerintah</b>. Gaji mengalir dari pemerintah ke RTK, sedangkan pajak penghasilan mengalir dari RTK ke pemerintah. Pilihan A keliru karena Pak Hadi tidak bekerja untuk perusahaan swasta."},
+{id:"a4",tipe:"pg",topik:"cf_ln",tanya:"PT Kopi Priangan (perusahaan fiktif) di Bandung mengekspor biji kopi ke Jepang dan menerima pembayaran dalam mata uang asing. Pernyataan yang tepat tentang arus dalam circular flow adalah …",
+opsi:["Arus barang dari RTP ke masyarakat luar negeri, arus uang (devisa) dari masyarakat luar negeri ke RTP","Arus barang dari masyarakat luar negeri ke RTP, arus uang dari RTP ke masyarakat luar negeri","Arus faktor produksi dari RTP ke masyarakat luar negeri","Arus barang dari RTK ke masyarakat luar negeri, arus uang dari pemerintah ke RTK","Arus pajak dari masyarakat luar negeri ke pemerintah"],kunci:0,
+bahas:"Ekspor berarti <b>barang keluar</b> dari perusahaan dalam negeri (RTP) ke masyarakat luar negeri, dan <b>devisa masuk</b> ke RTP sebagai pembayarannya. Pilihan B adalah gambaran impor, kebalikan dari ekspor."},
+{id:"a6",tipe:"pg",analisis:true,topik:"produksi",tanya:`Konveksi Rapi Jaya (usaha fiktif) memiliki 5 mesin jahit dan tidak menambah mesin. Pemiliknya mencoba menambah penjahit satu per satu dengan hasil per hari sebagai berikut:<div class="scroll" style="margin:10px 0"><table><thead><tr><th>Penjahit</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Kemeja (TP)</td><td>20</td><td>45</td><td>65</td><td>78</td><td>85</td><td>86</td></tr></tbody></table></div>Analisis yang paling tepat adalah …`,
+opsi:["Ini produksi jangka panjang karena jumlah penjahit bisa berubah","Ini produksi jangka pendek; tambahan hasil terus naik, jadi sebaiknya penjahit terus ditambah","Ini produksi jangka pendek; mulai penjahit ke-3 tambahan hasil (MP) menurun karena jumlah mesin tetap, sesuai hukum hasil lebih yang semakin berkurang","Tambahan hasil menurun karena penjahit yang baru masuk kurang rajin","Ini produksi jangka panjang karena semua faktor produksinya tetap"],kunci:2,
+bahas:"Mesin jahit tetap 5 unit, hanya penjahit yang ditambah, jadi ini <b>jangka pendek</b>. Hitung MP (tambahan kemeja): 20, 25, <b>20</b>, 13, 7, 1. Mulai penjahit ke-3, MP turun karena penjahit harus berbagi mesin yang jumlahnya tetap. Inilah <b>hukum hasil lebih yang semakin berkurang</b>. Pilihan A dan E keliru karena jangka panjang berarti <b>semua</b> faktor produksi, termasuk mesin, bisa ditambah. Jika pemilik ingin hasil naik besar, ia perlu keputusan jangka panjang: menambah mesin."}
+]}
+]},
+asas:{judul:"Remedial Pasca ASAS", bagian:[
+{judul:"Permintaan, Penawaran, Kurva & Elastisitas", materi:`
+<h2>Bagian 1 · Permintaan, Penawaran, Kurva &amp; Elastisitas</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Faktor yang memengaruhi permintaan</th><th>Faktor yang memengaruhi penawaran</th></tr></thead><tbody>
+<tr><td>Harga barang itu sendiri</td><td>Harga barang itu sendiri</td></tr>
+<tr><td>Pendapatan konsumen</td><td>Biaya produksi (harga bahan baku, upah)</td></tr>
+<tr><td>Harga barang lain (substitusi &amp; komplementer)</td><td>Teknologi produksi</td></tr>
+<tr><td>Selera konsumen</td><td>Pajak dan subsidi</td></tr>
+<tr><td>Jumlah penduduk/pembeli</td><td>Jumlah penjual dan harga barang lain</td></tr>
+<tr><td>Perkiraan harga di masa depan</td><td>Perkiraan harga di masa depan, kondisi alam</td></tr>
+</tbody></table></div>
+<p style="margin-top:10px"><b>Hukum permintaan</b>: jika harga naik, jumlah yang diminta turun (ceteris paribus). <b>Hukum penawaran</b>: jika harga naik, jumlah yang ditawarkan naik.</p>
+<h3>Bergerak atau bergeser?</h3>
+<ul><li><b>Pergerakan sepanjang kurva</b>: terjadi jika yang berubah adalah <b>harga barang itu sendiri</b>.</li>
+<li><b>Pergeseran kurva</b>: terjadi jika <b>faktor selain harga</b> berubah. Permintaan/penawaran bertambah → kurva bergeser ke <b>kanan</b>; berkurang → ke <b>kiri</b>.</li></ul>
+<div class="box">Contoh: pendapatan naik menjelang Lebaran → permintaan baju bergeser ke kanan. Gagal panen → penawaran cabai bergeser ke kiri.</div>
+<h3>Tiga rumus penting</h3>
+<ul>
+<li><b>Membuat fungsi</b> dari dua titik (P₁,Q₁) dan (P₂,Q₂): <span class="rumus">(P − P₁)/(P₂ − P₁) = (Q − Q₁)/(Q₂ − Q₁)</span></li>
+<li><b>Keseimbangan pasar</b>: <span class="rumus">Qd = Qs</span>, cari P lalu masukkan ke salah satu fungsi untuk mendapat Q.</li>
+<li><b>Elastisitas harga</b>: <span class="rumus">Ed = (ΔQ/ΔP) × (P₁/Q₁)</span></li>
+</ul>
+<h3>Elastisitas</h3>
+<p><b>Elastisitas</b> mengukur seberapa peka perubahan jumlah barang (Q) terhadap perubahan harga (P). Untuk permintaan, hasilnya biasanya negatif, jadi jenisnya ditentukan dari <b>nilai mutlaknya</b> |E|.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Jenis</th><th>Nilai</th><th>Artinya</th><th>Contoh</th></tr></thead><tbody>
+<tr><td><b>Elastis</b></td><td class="num">|E| &gt; 1</td><td>Perubahan Q lebih besar dari perubahan P</td><td>Tiket hiburan, pakaian bermerek</td></tr>
+<tr><td><b>Inelastis</b></td><td class="num">|E| &lt; 1</td><td>Perubahan Q lebih kecil dari perubahan P</td><td>Beras, garam, obat</td></tr>
+<tr><td><b>Uniter</b></td><td class="num">|E| = 1</td><td>Perubahan Q sama besar dengan perubahan P</td><td>Jarang ditemukan</td></tr>
+<tr><td><b>Elastis sempurna</b></td><td class="num">|E| = ∞</td><td>Harga tetap, Q bisa berapa saja (kurva mendatar)</td><td>Pasar persaingan sempurna</td></tr>
+<tr><td><b>Inelastis sempurna</b></td><td class="num">|E| = 0</td><td>Harga berubah, Q tidak berubah sama sekali (kurva tegak)</td><td>Tanah di lokasi tertentu, lukisan langka</td></tr>
+</tbody></table></div>
+<p style="margin-top:10px"><b>Faktor yang memengaruhi elastisitas permintaan:</b> ada atau tidaknya barang pengganti (substitusi), jenis kebutuhan (pokok atau mewah), besar kecilnya bagian pendapatan yang dipakai untuk barang itu, dan jangka waktu.</p>
+<p><b>Elastisitas penawaran</b> dihitung dengan rumus yang sama: <span class="rumus">Es = (ΔQ/ΔP) × (P₁/Q₁)</span>. Hasilnya positif karena harga dan jumlah yang ditawarkan bergerak searah.</p>
+<div class="box">Contoh: harga turun dari Rp10.000 menjadi Rp8.000, jumlah diminta naik dari 100 menjadi 130 unit. Ed = (30/−2.000) × (10.000/100) = −1,5 → |Ed| = 1,5 &gt; 1, <b>elastis</b>.</div>`,
+soal:[
+{id:"b1",tipe:"pg",topik:"kurva",tanya:"Pemerintah memberikan subsidi pupuk sehingga biaya produksi petani padi turun. Jika faktor lain tetap, yang terjadi pada pasar beras adalah …",
+opsi:["Kurva penawaran beras bergeser ke kiri","Terjadi pergerakan di sepanjang kurva penawaran beras","Kurva permintaan beras bergeser ke kanan","Kurva permintaan beras bergeser ke kiri","Kurva penawaran beras bergeser ke kanan"],kunci:4,
+bahas:"Subsidi pupuk menurunkan <b>biaya produksi</b>, yaitu faktor <b>nonharga</b> penawaran, sehingga kurvanya <b>bergeser</b>, bukan bergerak. Biaya lebih murah membuat petani mampu menawarkan lebih banyak beras di setiap tingkat harga, jadi kurva penawaran bergeser ke <b>kanan</b>. Pergerakan sepanjang kurva (B) hanya terjadi jika harga beras itu sendiri yang berubah."},
+{id:"b2",tipe:"jodoh",topik:"rumus",tanya:"Jodohkan setiap kebutuhan perhitungan dengan rumus yang tepat. Ada satu rumus yang tidak dipakai.",
+items:[{kiri:"Membuat fungsi permintaan/penawaran dari dua titik (P, Q)",kunci:0},{kiri:"Menghitung harga dan jumlah keseimbangan pasar",kunci:1},{kiri:"Menghitung elastisitas harga jika diketahui perubahan P dan Q",kunci:2}],
+opsi:["(P − P₁)/(P₂ − P₁) = (Q − Q₁)/(Q₂ − Q₁)","Qd = Qs","Ed = (ΔQ/ΔP) × (P₁/Q₁)","TR = P × Q"],
+bahas:`<b>Fungsi:</b> misalnya P₁ = 10, Q₁ = 40 dan P₂ = 12, Q₂ = 30 → (P − 10)/2 = (Q − 40)/(−10) → <b>Qd = 90 − 5P</b>.<br><b>Keseimbangan:</b> samakan Qd dan Qs. Jika Qd = 100 − P dan Qs = −20 + 2P → 3P = 120 → <b>P = 40, Q = 60</b>.<br><b>Elastisitas:</b> dari contoh pertama, Ed = (−10/2) × (10/40) = <b>−1,25</b> → |Ed| &gt; 1, elastis.<br><b>TR = P × Q</b> adalah rumus penerimaan total, tidak dipakai di sini.`},
+{id:"b5",tipe:"pg",analisis:true,topik:"elastisitas",tanya:"Bu Rina mencatat dua peristiwa di kotanya. (1) Harga tiket bioskop naik dari Rp40.000 menjadi Rp50.000, dan jumlah penonton per hari turun dari 500 menjadi 350 orang. (2) Harga beras naik dari Rp12.000 menjadi Rp15.000 per kg, dan pembelian beras sebuah warung turun dari 100 kg menjadi 95 kg per minggu. Analisis yang paling tepat adalah …",
+opsi:["Permintaan tiket bioskop inelastis dan permintaan beras elastis, karena beras lebih sering dibeli","Permintaan tiket bioskop elastis (|Ed| = 1,2) karena banyak pilihan hiburan pengganti, sedangkan permintaan beras inelastis (|Ed| = 0,2) karena beras kebutuhan pokok","Keduanya elastis karena jumlah yang diminta sama-sama turun ketika harga naik","Permintaan tiket bioskop uniter dan permintaan beras inelastis sempurna","Keduanya inelastis karena kenaikan harganya hanya sedikit"],kunci:1,
+bahas:"<b>Bioskop</b>: Ed = (−150/10.000) × (40.000/500) = <b>−1,2</b> → |Ed| &gt; 1, <b>elastis</b>. Penonton mudah beralih ke hiburan lain (substitusi banyak). <b>Beras</b>: Ed = (−5/3.000) × (12.000/100) = <b>−0,2</b> → |Ed| &lt; 1, <b>inelastis</b>. Beras kebutuhan pokok yang sulit diganti, jadi pembeliannya hampir tidak berkurang. Pilihan C keliru: turunnya jumlah diminta saat harga naik hanyalah hukum permintaan, besarnya yang menentukan elastis atau tidak."}
+]},
+{judul:"Struktur Pasar", materi:`
+<h2>Bagian 2 · Struktur Pasar</h2>
+<p>Struktur pasar dibedakan dari <b>jumlah penjual</b>, <b>jenis produk</b>, <b>hambatan masuk</b>, dan <b>kekuatan menentukan harga</b>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Struktur</th><th>Ciri utama</th><th>Contoh yang sering dipakai</th></tr></thead><tbody>
+<tr><td><b>Persaingan sempurna</b></td><td>Banyak penjual &amp; pembeli, produk homogen (sama), bebas keluar-masuk, penjual hanya mengikuti harga pasar (<i>price taker</i>)</td><td>Pasar beras atau sayur di pasar tradisional</td></tr>
+<tr><td><b>Persaingan monopolistik</b></td><td>Banyak penjual, produk <b>berbeda</b> (merek, rasa, kemasan), mudah masuk pasar, bersaing lewat promosi</td><td>Kedai kopi, salon, sabun, pakaian</td></tr>
+<tr><td><b>Oligopoli</b></td><td>Sedikit penjual besar, hambatan masuk tinggi, <b>saling ketergantungan</b> (memperhatikan langkah pesaing), banyak persaingan nonharga</td><td>Semen, operator seluler, ojek online</td></tr>
+<tr><td><b>Monopoli</b></td><td>Satu penjual, tidak ada barang pengganti yang dekat, hambatan masuk sangat tinggi, penentu harga (<i>price maker</i>)</td><td>Listrik oleh PLN, air oleh PDAM di wilayahnya</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Di pasar faktor produksi ada juga <b>monopsoni</b> (hanya satu pembeli) dan <b>oligopsoni</b> (sedikit pembeli), misalnya beberapa pabrik gula yang membeli tebu dari banyak petani.</p>`,
+soal:[
+{id:"b3",tipe:"pg",topik:"monopolistik",tanya:"Di sekitar sekolah ada 15 kedai kopi susu. Setiap kedai punya merek, rasa andalan, dan konsep tempat yang berbeda, sering berpromosi di media sosial, dan kedai baru mudah dibuka. Struktur pasar kedai kopi tersebut adalah …",
+opsi:["Persaingan sempurna","Oligopoli","Persaingan monopolistik","Monopoli","Monopsoni"],kunci:2,
+bahas:"Ciri-cirinya: <b>banyak penjual</b>, <b>produk berbeda</b> (merek, rasa, konsep), <b>mudah masuk pasar</b>, dan bersaing lewat promosi. Itu ciri <b>persaingan monopolistik</b>. Bukan persaingan sempurna, karena produknya tidak homogen."},
+{id:"b4",tipe:"pg",topik:"oligopoli",tanya:"Industri semen di negara fiktif Nusantara Raya dikuasai 4 perusahaan besar. Membangun pabrik semen baru membutuhkan modal triliunan rupiah. Ketika satu perusahaan menurunkan harga, perusahaan lain segera ikut menurunkan harga. Struktur pasar dan alasan yang paling tepat adalah …",
+opsi:["Monopoli, karena modal yang dibutuhkan sangat besar","Oligopoli, karena ada sedikit penjual yang saling bergantung dalam menentukan harga","Persaingan sempurna, karena harga semen cenderung sama","Persaingan monopolistik, karena tiap perusahaan punya merek sendiri","Oligopsoni, karena hanya ada sedikit perusahaan"],kunci:1,
+bahas:"Ada <b>sedikit penjual besar</b> (4 perusahaan), <b>hambatan masuk tinggi</b> (modal triliunan), dan <b>saling ketergantungan</b> (ikut menurunkan harga saat pesaing menurunkan harga). Ini ciri <b>oligopoli</b>. Bukan monopoli karena penjualnya lebih dari satu. Oligopsoni keliru karena istilah itu untuk sedikit <b>pembeli</b>, bukan penjual."},
+{id:"b6",tipe:"pg",analisis:true,topik:"perubahan_pasar",tanya:"Selama bertahun-tahun, rute penerbangan Kota Awan–Kota Samudra (kota fiktif) hanya dilayani satu maskapai dengan harga tiket Rp1.500.000. Tahun ini dua maskapai lain mendapat izin terbang di rute yang sama. Harga tiket turun menjadi sekitar Rp1.100.000, dan setiap kali satu maskapai memberi promo, maskapai lain segera membalas dengan promo serupa. Analisis yang paling tepat adalah …",
+opsi:["Struktur pasar berubah dari monopoli menjadi persaingan sempurna, karena harga turun","Struktur pasar tetap monopoli, karena jumlah maskapai masih sedikit","Struktur pasar berubah dari oligopoli menjadi monopoli, karena maskapai saling membalas promo","Struktur pasar berubah dari persaingan monopolistik menjadi oligopoli, karena muncul promo","Struktur pasar berubah dari monopoli menjadi oligopoli; konsumen diuntungkan karena harga turun dan pilihan bertambah, dan antarmaskapai terjadi saling ketergantungan"],kunci:4,
+bahas:"Awalnya hanya <b>satu penjual</b> yang menentukan harga tinggi, yaitu <b>monopoli</b>. Setelah ada tiga maskapai, pasar dikuasai <b>sedikit penjual</b> yang <b>saling ketergantungan</b> (saling membalas promo), yaitu <b>oligopoli</b>. Dampaknya, harga turun dan konsumen punya pilihan. Bukan persaingan sempurna (A), karena penjualnya hanya tiga dan hambatan masuk (izin, modal pesawat) sangat tinggi."}
+]}
+]}
+};
+
+const $ = s=>document.querySelector(s);
+const esc = v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st = {nama:"",kelas:"",jenis:"",bagian:0,jawab:{}};
+const views = ["v-id","v-menu","v-belajar","v-hasil","v-login","v-guru"];
+function show(id){views.forEach(v=>$("#"+v).classList.toggle("hide",v!==id));window.scrollTo(0,0)}
+const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+const getCap = name => (typeof claude!=="undefined" && claude && claude.use) ? withTimeout(claude.use(name),12000) : Promise.resolve(null);
+const fmt = iso=>{try{return new Date(iso).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+const kunciNama = n=>n.toLowerCase().replace(/\s+/g," ").trim();
+const slug = s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)||"tanpa-nama";
+
+/* identitas */
+$("#kelasGrid").innerHTML = KELAS.map(k=>`<label><input type="radio" name="kelas" value="${k}"><span>${k}</span></label>`).join("");
+try{const s=JSON.parse(localStorage.getItem("remedialEkoId")||"null");if(s){$("#nama").value=s.nama||"";const r=document.querySelector(`input[name=kelas][value="${s.kelas}"]`);if(r)r.checked=true}}catch(e){}
+$("#formId").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nama=$("#nama").value.replace(/\s+/g," ").trim();
+  const k=document.querySelector("input[name=kelas]:checked");
+  if(nama.length<3){$("#errId").textContent="Tulis nama lengkapmu (minimal 3 huruf).";$("#nama").focus();return}
+  if(!k){$("#errId").textContent="Pilih kelasmu dulu.";return}
+  $("#errId").textContent="";st.nama=nama;st.kelas=k.value;
+  try{localStorage.setItem("remedialEkoId",JSON.stringify({nama,kelas:k.value}))}catch(e){}
+  $("#halo").textContent=`Halo, ${nama} (${k.value})!`;show("v-menu");
+});
+$("#gantiId").addEventListener("click",()=>show("v-id"));
+document.querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>{st.jenis=b.dataset.jenis;st.bagian=0;st.jawab={};renderBelajar();show("v-belajar")}));
+
+/* belajar */
+function soalHTML(q,no){
+  const tag=q.analisis?`<span class="pill mid" style="margin-right:6px">Soal analisis</span>`:"";
+  if(q.tipe==="pg") return `<div class="q"><div style="margin-bottom:8px"><span class="no">${no}</span>${tag}${q.tanya}</div>${q.opsi.map((o,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${i}" ${st.jawab[q.id]===i?"checked":""}><b>${L[i]}.</b><span>${o}</span></label>`).join("")}</div>`;
+  const j=st.jawab[q.id]||{};
+  return `<div class="q"><div style="margin-bottom:8px"><span class="no">${no}</span>${q.tanya}</div><div class="jodoh">${q.items.map((it,i)=>`<div id="${q.id}-l${i}">${it.kiri}</div><select data-q="${q.id}" data-i="${i}" aria-labelledby="${q.id}-l${i}"><option value="">Pilih rumus…</option>${q.opsi.map((o,k)=>`<option value="${k}" ${j[i]===k?"selected":""}>${o}</option>`).join("")}</select>`).join("")}</div></div>`;
+}
+function renderBelajar(){
+  const p=PAKET[st.jenis],b=p.bagian[st.bagian],n=p.bagian.length;
+  $("#steps").innerHTML=p.bagian.map((_,i)=>`<span class="${i<=st.bagian?"on":""}"></span>`).join("");
+  $("#posisi").textContent=`${p.judul} · Bagian ${st.bagian+1} dari ${n}`;
+  $("#materi").innerHTML=b.materi;
+  const awal=p.bagian.slice(0,st.bagian).reduce((n,x)=>n+x.soal.length,0)+1;
+  $("#soal").innerHTML=`<h2>Cek pemahaman</h2><p class="muted">Jawab semua soal di bawah, termasuk soal analisis di bagian akhir. Kunci dan pembahasan muncul setelah kamu mengirim jawaban.</p>`+b.soal.map((q,i)=>soalHTML(q,awal+i)).join("");
+  $("#lanjut").textContent=st.bagian<n-1?"Lanjut ke Bagian "+(st.bagian+2):"Kirim jawaban";
+  $("#errSoal").textContent="";
+}
+function lengkap(q){const a=st.jawab[q.id];if(q.tipe==="pg")return a!==undefined;return a&&q.items.every((_,i)=>a[i]!==undefined)}
+$("#soal").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.type==="radio"){st.jawab[t.name]=Number(t.value)}
+  else if(t.tagName==="SELECT"){const q=t.dataset.q,i=Number(t.dataset.i);st.jawab[q]=Object.assign({},st.jawab[q]);if(t.value==="")delete st.jawab[q][i];else st.jawab[q][i]=Number(t.value)}
+});
+$("#kembali").addEventListener("click",()=>{if(st.bagian>0){st.bagian--;renderBelajar();window.scrollTo(0,0)}else show("v-menu")});
+$("#lanjut").addEventListener("click",()=>{
+  const p=PAKET[st.jenis],b=p.bagian[st.bagian];
+  if(!b.soal.every(lengkap)){$("#errSoal").textContent="Jawab semua soal di bagian ini dulu, ya.";return}
+  if(st.bagian<p.bagian.length-1){st.bagian++;renderBelajar();window.scrollTo(0,0)}else selesai();
+});
+
+/* nilai & hasil */
+function skor(q){const a=st.jawab[q.id];if(q.tipe==="pg")return a===q.kunci?1:0;return q.items.filter((it,i)=>a&&a[i]===it.kunci).length/q.items.length}
+async function selesai(){
+  const p=PAKET[st.jenis],semua=p.bagian.flatMap(b=>b.soal);
+  const detail=semua.map(q=>({id:q.id,topik:q.topik,skor:Math.round(skor(q)*100)/100}));
+  const nilai=Math.round(detail.reduce((s,d)=>s+d.skor,0)/semua.length*100);
+  const sulit=detail.filter(d=>d.skor<1).map(d=>d.topik);
+  renderHasil(semua,detail,nilai,sulit);show("v-hasil");
+  const rec={nama:st.nama,kelas:st.kelas,jenis:st.jenis,nilai,detail,topikSulit:sulit,waktu:new Date().toISOString()};
+  const el=$("#simpanStatus");
+  try{await simpan(rec);el.className="note ok";el.textContent="✓ Hasilmu sudah terkirim ke gurumu."}
+  catch(err){el.className="note bad";el.textContent="Hasilmu belum tersimpan ("+(err&&err.message?err.message:"koneksi gagal")+"). Ambil tangkapan layar halaman ini dan tunjukkan kepada gurumu.";}
+}
+function renderHasil(semua,detail,nilai,sulit){
+  const p=PAKET[st.jenis];
+  const pesan=nilai===100?"Masya Allah, semua jawabanmu benar!":nilai>=75?"Bagus! Tinggal sedikit lagi yang perlu diperkuat.":"Tidak apa-apa, ini kesempatan untuk belajar lagi. Baca pembahasannya dengan teliti.";
+  const reviewTopik=sulit.length?`<h2>Materi yang masih perlu kamu pelajari</h2>${sulit.map(t=>`<div class="kunci mid"><b>${TOPIK[t]}</b><p style="margin:4px 0 0">${SARAN[t]}</p></div>`).join("")}`
+    :`<h2>Review materi</h2><p>Kamu sudah memahami semua materi di remedial ini. Pertahankan!</p>`;
+  let no=0;
+  const kunciHTML=semua.map((q,qi)=>{no++;const s=detail[qi].skor,c=s===1?"ok":s===0?"bad":"mid";
+    const label=s===1?`<span class="pill ok">Benar</span>`:s===0?`<span class="pill bad">Belum tepat</span>`:`<span class="pill mid">Sebagian benar</span>`;
+    let jaw="";
+    if(q.tipe==="pg"){jaw=`<p style="margin:6px 0">Jawabanmu: <b>${L[st.jawab[q.id]]}</b> · Kunci: <b>${L[q.kunci]}. ${q.opsi[q.kunci]}</b></p>`}
+    else{const a=st.jawab[q.id]||{};jaw=`<ul style="margin:6px 0 8px;padding-left:20px">${q.items.map((it,i)=>`<li>${it.kiri} → <span class="rumus">${q.opsi[it.kunci]}</span> ${a[i]===it.kunci?"✓":"✗ (kamu memilih "+q.opsi[a[i]]+")"}</li>`).join("")}</ul>`}
+    return `<div class="kunci ${c}"><p style="margin:0"><span class="no" style="background:var(--yellow);color:var(--navy);border-radius:8px;padding:0 9px;margin-right:6px;font-weight:800">${no}</span><b>${TOPIK[q.topik]}</b> ${label}</p>${jaw}<p style="margin:0" class="muted">${q.bahas}</p></div>`}).join("");
+  $("#v-hasil").innerHTML=`
+  <h1>${esc(p.judul)} selesai</h1>
+  <section class="card"><div class="score"><div class="big num">${nilai}</div><div><p style="margin:0;font-weight:700">${esc(st.nama)} · ${esc(st.kelas)}</p><p style="margin:4px 0 0">${pesan}</p></div></div>
+  <p id="simpanStatus" class="note" style="margin:16px 0 0">Mengirim hasil ke gurumu…</p></section>
+  <section class="card">${reviewTopik}</section>
+  <section class="card"><h2>Kunci jawaban &amp; pembahasan</h2>${kunciHTML}</section>
+  <div class="row"><button type="button" id="keMenu">Kembali ke menu</button><button class="ghost" type="button" id="ulang">Kerjakan ulang</button></div>`;
+  $("#keMenu").addEventListener("click",()=>show("v-menu"));
+  $("#ulang").addEventListener("click",()=>{st.bagian=0;st.jawab={};renderBelajar();show("v-belajar")});
+}
+async function simpan(rec){
+  const db=await getCap("db");if(!db)throw new Error("tidak terhubung ke penyimpanan");
+  const user=await getCap("user");const uid=user?await user.id():null;if(!uid)throw new Error("akun tidak dikenali");
+  const ref=db.doc("hasil/"+uid);const snap=await ref.get();
+  const key=rec.kelas.toLowerCase()+"_"+slug(rec.nama)+"_"+rec.jenis;
+  const lama=snap.exists?((snap.data().entri||{})[key]||null):null;
+  rec.percobaan=((lama&&lama.percobaan)||0)+1;rec.riwayat=[...((lama&&lama.riwayat)||[]),rec.nilai].slice(-10);
+  try{ if(snap.exists)await ref.update({entri:{[key]:rec}});else await ref.set({entri:{[key]:rec}}); }
+  catch(e){throw new Error(e&&e.code==="invalid_argument"?"akunmu belum punya izin mengirim":"gagal mengirim")}
+}
+
+/* guru */
+$("#btnGuru").addEventListener("click",()=>{$("#pw").value="";$("#errPw").textContent="";show("v-login");$("#pw").focus()});
+$("#batalLogin").addEventListener("click",()=>show(st.nama?"v-menu":"v-id"));
+$("#formLogin").addEventListener("submit",e=>{e.preventDefault();if($("#pw").value===PASSWORD){show("v-guru");muat()}else $("#errPw").textContent="Kata sandi salah."});
+$("#keluar").addEventListener("click",()=>show("v-id"));
+$("#muatUlang").addEventListener("click",()=>muat());
+let DATA=[],kelasAktif="X1";
+$("#chipKelas").innerHTML=KELAS.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===kelasAktif}">${k}</button>`).join("");
+$("#chipKelas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kelasAktif=b.dataset.k;document.querySelectorAll("#chipKelas button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDash()});
+async function muat(){
+  $("#dashIsi").innerHTML=`<p class="note" style="margin-top:16px">Memuat data…</p>`;
+  try{
+    const db=await getCap("db");if(!db)throw new Error("Penyimpanan tidak tersedia di tampilan ini.");
+    const snap=await withTimeout(db.collection("hasil").get(),12000);if(!snap)throw new Error("Data belum bisa dijangkau. Coba Muat ulang.");
+    DATA=[];snap.docs.forEach(d=>{const en=(d.data()||{}).entri||{};Object.values(en).forEach(r=>{if(r&&typeof r==="object")DATA.push(r)})});
+    renderDash();
+  }catch(err){$("#dashIsi").innerHTML=`<p class="note bad" style="margin-top:16px">${esc(err.message||"Gagal memuat data.")}</p>`}
+}
+function renderDash(){
+  const rows=DATA.filter(r=>r.kelas===kelasAktif);
+  const per={};
+  rows.forEach(r=>{const k=kunciNama(String(r.nama||""));const o=per[k]||(per[k]={nama:r.nama});
+    const cur=o[r.jenis];if(!cur||String(r.waktu)>String(cur.waktu))o[r.jenis]=r});
+  const siswa=Object.values(per).sort((a,b)=>String(a.nama).localeCompare(String(b.nama),"id"));
+  const sudahA=siswa.filter(s=>s.asts),sudahB=siswa.filter(s=>s.asas);
+  const avg=a=>a.length?Math.round(a.reduce((s,x)=>s+(Number(x)||0),0)/a.length):"–";
+  const sel=r=>r?`<span class="num"><b>${esc(r.nilai)}</b></span> <span class="muted" style="font-size:13px">· ${esc(fmt(r.waktu))}${Number(r.percobaan)>1?" · "+esc(r.percobaan)+"x":""}</span>`:`<span class="pill bad">Belum</span>`;
+  const sulitDari=s=>[...new Set([...(s.asts?.topikSulit||[]),...(s.asas?.topikSulit||[])])].map(t=>TOPIK[t]||t);
+  const bar=(jenis,list)=>{const ids=PAKET[jenis].bagian.flatMap(b=>b.soal).map(q=>q.topik);
+    if(!list.length)return `<p class="muted">Belum ada data.</p>`;
+    return ids.map(t=>{const n=list.filter(s=>(s[jenis].topikSulit||[]).includes(t)).length,pc=Math.round(n/list.length*100);
+      return `<div class="bar"><span>${esc(TOPIK[t])}</span><i><em style="width:${pc}%"></em></i><span class="num">${n} dari ${list.length}</span></div>`}).join("")};
+  $("#dashIsi").innerHTML=`
+  <div class="stats">
+   <div class="stat"><b class="num">${sudahA.length}</b><span>siswa sudah remedial ASTS</span></div>
+   <div class="stat"><b class="num">${avg(sudahA.map(s=>s.asts.nilai))}</b><span>rata-rata nilai ASTS</span></div>
+   <div class="stat"><b class="num">${sudahB.length}</b><span>siswa sudah remedial ASAS</span></div>
+   <div class="stat"><b class="num">${avg(sudahB.map(s=>s.asas.nilai))}</b><span>rata-rata nilai ASAS</span></div>
+  </div>
+  <section class="card"><h2>Daftar siswa kelas ${esc(kelasAktif)}</h2>
+  ${siswa.length?`<div class="scroll"><table class="stack"><thead><tr><th>No</th><th>Nama</th><th>Remedial ASTS</th><th>Remedial ASAS</th><th>Materi yang masih sulit</th></tr></thead><tbody>
+  ${siswa.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.nama)}</b></td><td>${sel(s.asts)}</td><td>${sel(s.asas)}</td><td>${sulitDari(s).map(esc).join("; ")||"<span class='pill ok'>Tuntas semua</span>"}</td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="row"><button class="ghost" type="button" id="salin">Salin tabel (untuk Excel/Sheets)</button><span id="salinInfo" class="muted" style="font-size:14px"></span></div>
+  <textarea id="csvBox" class="hide" readonly aria-label="Data tabel untuk disalin"></textarea>`
+  :`<p class="muted">Belum ada siswa kelas ${esc(kelasAktif)} yang mengirim jawaban.</p>`}</section>
+  <section class="card"><h2>Materi yang paling banyak belum tepat</h2><p class="muted">Jumlah siswa yang belum menjawab benar sepenuhnya pada setiap materi (percobaan terakhir).</p>
+  <h3>Remedial ASTS</h3>${bar("asts",sudahA)}<h3>Remedial ASAS</h3>${bar("asas",sudahB)}</section>`;
+  const btn=$("#salin");
+  if(btn)btn.addEventListener("click",async()=>{
+    const head=["Nama","Kelas","Nilai ASTS","Waktu ASTS","Nilai ASAS","Waktu ASAS","Materi yang masih sulit"];
+    const lines=[head.join("\t"),...siswa.map(s=>[s.nama,kelasAktif,s.asts?s.asts.nilai:"Belum",s.asts?fmt(s.asts.waktu):"",s.asas?s.asas.nilai:"Belum",s.asas?fmt(s.asas.waktu):"",sulitDari(s).join("; ")].map(v=>String(v).replace(/[\t\n]/g," ")).join("\t"))];
+    const txt=lines.join("\n");
+    try{await navigator.clipboard.writeText(txt);$("#salinInfo").textContent="Tersalin. Tempel di Excel atau Google Sheets."}
+    catch(e){const t=$("#csvBox");t.value=txt;t.classList.remove("hide");t.select();$("#salinInfo").textContent="Salin manual dari kotak di bawah."}
+  });
+}
+}
+</script>
+</body>
+</html>
